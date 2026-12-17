@@ -1,0 +1,1139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE | Luxury Photography Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+:root {
+  --black: #101010;
+  --dark: #181818;
+  --gold: #c9a66b;
+  --white: #fff;
+  --muted: #aaa;
+  --border: #ffffff20;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* NAVBAR */
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #101010f5;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #ccc;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-btn, .gold-btn {
+  background: var(--gold);
+  color: #151515;
+  border: none;
+  padding: 14px 24px;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.nav-btn:hover, .gold-btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.menu {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 750px;
+  display: flex;
+  align-items: center;
+  padding: 100px 9%;
+  background:
+  linear-gradient(90deg,#000b,#0003),
+  url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero-content { max-width: 720px; }
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1.12;
+  margin: 25px 0;
+  font-weight: 500;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  max-width: 520px;
+  color: #ddd;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.outline-btn {
+  border: 1px solid white;
+  color: white;
+  background: transparent;
+  padding: 14px 25px;
+  transition: .3s;
+}
+
+.outline-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* SECTION */
+
+.section { padding: 110px 8%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 4vw, 52px);
+  font-weight: 500;
+  margin: 17px 0;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* PORTFOLIO FILTERS */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 11px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #ccc;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--gold);
+  color: #111;
+  border-color: var(--gold);
+}
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gallery-item {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .7s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(.65);
+}
+
+.gallery-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 25px;
+  background: linear-gradient(transparent, #000c);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: .4s;
+}
+
+.gallery-item:hover .gallery-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+.gallery-info p {
+  color: #ddd;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.gallery-item.hide { display: none; }
+
+.gallery-item {
+  border-radius: 3px;
+  background: #222;
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.gallery-item img { display: block; }
+
+.gallery-info span {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 1200px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #000f;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox.show { display: flex; }
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.close-lightbox {
+  position: absolute;
+  right: 35px;
+  top: 20px;
+  font-size: 40px;
+  color: white;
+  background: none;
+  border: none;
+}
+
+/* ABOUT */
+
+.about { background: #181818; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.about-image {
+  height: 540px;
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-text small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  line-height: 1.25;
+  margin: 22px 0;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 25px;
+  margin: 25px 0;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  padding: 38px 30px;
+  transition: .4s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  background: #1a1a1a;
+}
+
+.service-icon {
+  font-size: 35px;
+  margin-bottom: 23px;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* COUNTERS */
+
+.stats {
+  background: #191919;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  padding: 65px 8%;
+  gap: 25px;
+}
+
+.stat h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 45px;
+  color: var(--gold);
+}
+
+.stat p {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* PRICING */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.price-card {
+  background: #191919;
+  border: 1px solid var(--border);
+  padding: 35px;
+  transition: .4s;
+}
+
+.price-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.price-card.featured { border-color: var(--gold); }
+
+.price-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.price-card > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 25px;
+}
+
+.price {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.price span {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 400;
+}
+
+.price-card ul {
+  list-style: none;
+  margin: 25px 0;
+}
+
+.price-card li {
+  color: #ccc;
+  font-size: 13px;
+  margin: 16px 0;
+}
+
+.price-card li::before {
+  content: "✓";
+  color: var(--gold);
+  margin-right: 12px;
+}
+
+.price-card button { width: 100%; }
+
+/* TESTIMONIALS */
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.review {
+  background: #191919;
+  padding: 35px;
+  border: 1px solid var(--border);
+}
+
+.stars {
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.review p {
+  color: #bbb;
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 22px 0;
+}
+
+.review h4 { font-size: 14px; }
+
+/* BOOKING */
+
+.booking {
+  background:
+  linear-gradient(#000c,#000d),
+  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.booking-container {
+  max-width: 780px;
+  margin: auto;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 40px;
+  background: #171717;
+  border: 1px solid var(--border);
+}
+
+.booking-form label {
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px;
+  background: #222;
+  color: white;
+  border: 1px solid #ffffff25;
+  outline: none;
+  font-family: inherit;
+}
+
+.booking-form textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.booking-form input:focus,
+.booking-form textarea:focus,
+.booking-form select:focus {
+  border-color: var(--gold);
+}
+
+.full { grid-column: 1 / -1; }
+
+/* FOOTER */
+
+footer {
+  padding: 75px 8% 25px;
+  background: #090909;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-grid h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 20px;
+}
+
+.footer-grid p,
+.footer-grid a {
+  color: #999;
+  font-size: 12px;
+  line-height: 2.5;
+  display: block;
+}
+
+.footer-grid a:hover { color: var(--gold); }
+
+.copyright {
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding-top: 25px;
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: #151515;
+    flex-direction: column;
+  }
+
+  .nav-links.show { display: flex; }
+  .menu { display: block; }
+  .nav-btn { display: none; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+  .navbar { padding: 0 5%; }
+  .hero { min-height: 650px; padding: 80px 6%; }
+  .hero h1 { font-size: 48px; }
+  .section { padding: 75px 6%; }
+
+  .gallery,
+  .services-grid,
+  .pricing-grid,
+  .testimonial-grid,
+  .stats,
+  .booking-form,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item { height: 340px; }
+  .about-image { height: 400px; }
+  .about-text h2 { font-size: 36px; }
+  .full { grid-column: auto; }
+}
+
+</style>
+<body>
+
+<nav class="navbar">
+  <a href="#home" class="logo">LUMIÈRE<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#portfolio">PORTFOLIO</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#services">SERVICES</a></li>
+    <li><a href="#pricing">PRICING</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">BOOK A SESSION ↗</a>
+  <button class="menu" id="menu">☰</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <small>CAPTURING MOMENTS • CREATING MEMORIES</small>
+    <h1>Every Picture<br>Tells A <span>Story.</span></h1>
+    <p>
+      We capture the beauty of life through extraordinary photography.
+      From timeless weddings to breathtaking portraits,
+      every frame is created with passion and elegance.
+    </p>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="gold-btn">EXPLORE PORTFOLIO ↗</a>
+      <a href="#about" class="outline-btn">OUR STORY</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="section-title reveal">
+    <small>OUR CREATIVE WORK</small>
+    <h2>Selected Portfolio</h2>
+    <p>A collection of beautiful moments captured through our lens.</p>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">All Images</button>
+    <button class="filter-btn" data-filter="mountains">Mountains</button>
+    <button class="filter-btn" data-filter="animals">Cute Animals</button>
+    <button class="filter-btn" data-filter="wedding">Wedding</button>
+    <button class="filter-btn" data-filter="buildings">Famous Buildings</button>
+    <button class="filter-btn" data-filter="people">Iconic People</button>
+    <button class="filter-btn" data-filter="honeymoon">Honeymoon Trips</button>
+    <button class="filter-btn" data-filter="special">Special Things</button>
+  </div>
+  <div class="gallery" id="portfolioGallery"></div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="close-lightbox" id="closeLightbox">×</button>
+  <img id="lightboxImage" src="" alt="Selected portfolio photograph">
+</div>
+
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1000&q=85" alt="Professional photographer">
+    </div>
+    <div class="about-text reveal">
+      <small>BEHIND THE LENS</small>
+      <h2>Artistry In Every Frame.</h2>
+      <p>
+        At Lumière, photography is more than just taking pictures.
+        It is about preserving emotions, telling stories and
+        capturing the beauty of unforgettable moments.
+      </p>
+      <p>
+        Our creative team combines artistic vision, technical
+        excellence and attention to detail to create timeless imagery.
+      </p>
+      <div class="signature">The Lumière Studio</div>
+      <a href="#contact" class="gold-btn">WORK WITH US ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat reveal"><h2>10+</h2><p>Years Experience</p></div>
+  <div class="stat reveal"><h2>850+</h2><p>Projects Completed</p></div>
+  <div class="stat reveal"><h2>600+</h2><p>Happy Clients</p></div>
+  <div class="stat reveal"><h2>25+</h2><p>Photography Awards</p></div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-title reveal">
+    <small>WHAT WE CREATE</small>
+    <h2>Our Photography Services</h2>
+    <p>Professional photography tailored to your vision.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-icon">💍</div><h3>Wedding Photography</h3><p>Capture every emotion, celebration and unforgettable moment of your special day.</p></div>
+    <div class="service-card reveal"><div class="service-icon">◉</div><h3>Portrait Photography</h3><p>Beautiful portraits that express your personality and unique identity.</p></div>
+    <div class="service-card reveal"><div class="service-icon">✦</div><h3>Fashion Photography</h3><p>Creative fashion campaigns, editorial shoots and premium brand visuals.</p></div>
+    <div class="service-card reveal"><div class="service-icon">⌖</div><h3>Nature Photography</h3><p>Explore breathtaking landscapes, beautiful scenery and natural details.</p></div>
+    <div class="service-card reveal"><div class="service-icon">▣</div><h3>Product Photography</h3><p>High-quality product visuals for advertising, online stores and brands.</p></div>
+    <div class="service-card reveal"><div class="service-icon">♧</div><h3>Event Photography</h3><p>Professional coverage for celebrations, corporate events and special occasions.</p></div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-title reveal">
+    <small>INVEST IN YOUR MEMORIES</small>
+    <h2>Photography Packages</h2>
+    <p>Choose a package that suits your creative needs.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <h3>Essential</h3><p>Perfect for personal portraits.</p>
+      <div class="price">$149</div>
+      <ul><li>1 Hour Photoshoot</li><li>15 Edited Images</li><li>1 Location</li><li>Digital Gallery</li></ul>
+      <button class="gold-btn" onclick="selectPackage('Essential')">SELECT PACKAGE</button>
+    </div>
+    <div class="price-card featured reveal">
+      <h3>Premium</h3><p>Ideal for special occasions.</p>
+      <div class="price">$399</div>
+      <ul><li>4 Hours Coverage</li><li>50 Edited Images</li><li>2 Locations</li><li>Premium Editing</li><li>Online Gallery</li></ul>
+      <button class="gold-btn" onclick="selectPackage('Premium')">SELECT PACKAGE</button>
+    </div>
+    <div class="price-card reveal">
+      <h3>Luxury</h3><p>Complete professional coverage.</p>
+      <div class="price">$799</div>
+      <ul><li>Full Day Coverage</li><li>100+ Edited Images</li><li>Multiple Locations</li><li>Premium Album</li><li>Priority Delivery</li></ul>
+      <button class="gold-btn" onclick="selectPackage('Luxury')">SELECT PACKAGE</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title reveal">
+    <small>CLIENT EXPERIENCES</small>
+    <h2>Words From Our Clients</h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="review reveal"><div class="stars">★★★★★</div><p>"Absolutely stunning photography. Every picture captured the emotion and beauty of our wedding."</p><h4>Olivia Martin</h4></div>
+    <div class="review reveal"><div class="stars">★★★★★</div><p>"The team was incredibly professional. The portraits were elegant and beautifully edited."</p><h4>James Wilson</h4></div>
+    <div class="review reveal"><div class="stars">★★★★★</div><p>"An amazing creative experience. Their attention to detail and artistic vision is exceptional."</p><h4>Sophia Anderson</h4></div>
+  </div>
+</section>
+
+<section class="section booking" id="contact">
+  <div class="booking-container">
+    <div class="section-title reveal">
+      <small>LET'S CREATE SOMETHING BEAUTIFUL</small>
+      <h2>Book Your Photography Session</h2>
+      <p>Tell us about your project and let us bring your vision to life.</p>
+    </div>
+    <form class="booking-form reveal" id="bookingForm">
+      <div><label>Full Name</label><input type="text" id="name" placeholder="Your name" required></div>
+      <div><label>Email Address</label><input type="email" id="email" placeholder="Your email" required></div>
+      <div>
+        <label>Photography Type</label>
+        <select id="type" required>
+          <option value="">Select photography</option>
+          <option>Wedding</option><option>Portrait</option><option>Fashion</option>
+          <option>Nature</option><option>Product</option><option>Event</option>
+          <option>Animals &amp; Pets</option><option>Honeymoon Travel</option>
+          <option>Architecture</option>
+        </select>
+      </div>
+      <div><label>Preferred Date</label><input type="date" id="date" required></div>
+      <div class="full">
+        <label>Select Package</label>
+        <select id="package"><option>Essential</option><option>Premium</option><option>Luxury</option></select>
+      </div>
+      <div class="full"><label>Tell Us About Your Project</label><textarea id="message" placeholder="Describe your photography requirements..."></textarea></div>
+      <div class="full"><button type="submit" class="gold-btn">SEND BOOKING REQUEST ↗</button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">LUMIÈRE<span>.</span></div>
+      <p style="margin-top:20px">Capturing beautiful moments and creating timeless visual stories through professional photography.</p>
+    </div>
+    <div><h3>Explore</h3><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#services">Services</a></div>
+    <div><h3>Services</h3><a href="#services">Wedding</a><a href="#services">Portrait</a><a href="#services">Fashion</a><a href="#services">Product</a></div>
+    <div><h3>Contact</h3><p>Email: hello@lumiere.com</p><p>Phone: +92 300 1234567</p><p>Karachi, Pakistan</p></div>
+  </div>
+  <div class="copyright">© 2026 LUMIÈRE Photography Studio. All Rights Reserved.</div>
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+  });
+});
+
+// PORTFOLIO GALLERY — 50 IMAGES
+
+const portfolioImages = [
+  // MOUNTAINS (8)
+  {category:"mountains",title:"Alpine Peaks",description:"Snow-covered mountain range",photo:"photo-1464822759023-fed622ff2c3b"},
+  {category:"mountains",title:"Mountain Lake",description:"Still water beneath dramatic peaks",photo:"photo-1500534623283-312aade485b7"},
+  {category:"mountains",title:"Misty Highlands",description:"A quiet mountain landscape",photo:"photo-1470770841072-f978cf4d019e"},
+  {category:"mountains",title:"Mountain Sunrise",description:"Golden light over the mountains",photo:"photo-1469474968028-56623f02e42e"},
+  {category:"mountains",title:"Rocky Summit",description:"Rugged peaks under open skies",photo:"photo-1464278533981-50106e6176b1"},
+  {category:"mountains",title:"Green Valley",description:"A lush valley surrounded by mountains",photo:"photo-1441974231531-c6227db76b6e"},
+  {category:"mountains",title:"Snowy Wilderness",description:"A winter mountain escape",photo:"photo-1454496522488-7a8e488e8606"},
+  {category:"mountains",title:"Mountain Road",description:"A scenic road through the highlands",photo:"photo-1500530855697-b586d89ba3ee"},
+
+  // CUTE ANIMALS (8)
+  {category:"animals",title:"Curious Kitten",description:"A cute kitten portrait",photo:"photo-1514888286974-6c03e2ca1dba"},
+  {category:"animals",title:"Golden Retriever",description:"A happy golden dog",photo:"photo-1552053831-71594a27632d"},
+  {category:"animals",title:"Fluffy Friend",description:"An adorable dog portrait",photo:"photo-1517849845537-4d257902454a"},
+  {category:"animals",title:"Little Bunny",description:"A sweet rabbit portrait",photo:"photo-1585110396000-c9ffd4e4b308"},
+  {category:"animals",title:"Playful Puppy",description:"A playful puppy",photo:"photo-1537151625747-768eb6cf92b2"},
+  {category:"animals",title:"Gentle Panda",description:"A panda relaxing",photo:"photo-1564349683136-77e08dba1ef7"},
+  {category:"animals",title:"Colorful Parrot",description:"A bright tropical bird",photo:"photo-1552728089-57bdde30beb3"},
+  {category:"animals",title:"Tiny Hedgehog",description:"A little hedgehog",photo:"photo-1437622368342-7a3d73a34c8f"},
+
+  // WEDDING (8)
+  {category:"wedding",title:"Wedding Vows",description:"An intimate wedding moment",photo:"photo-1519741497674-611481863552"},
+  {category:"wedding",title:"Forever Together",description:"A newlywed couple celebrating",photo:"photo-1537633552985-df8429e8048b"},
+  {category:"wedding",title:"Wedding Details",description:"Elegant wedding table styling",photo:"photo-1469371670807-013ccf25f16a"},
+  {category:"wedding",title:"Bridal Elegance",description:"A timeless bridal look",photo:"photo-1523438885200-e635ba2c371e"},
+  {category:"wedding",title:"Romantic Ceremony",description:"A beautiful outdoor ceremony",photo:"photo-1511285560929-80b456fea0bc"},
+  {category:"wedding",title:"Wedding Flowers",description:"Soft floral wedding details",photo:"photo-1507504031003-b417219a0ece"},
+  {category:"wedding",title:"Celebration Night",description:"A joyful wedding reception",photo:"photo-1511795409834-ef04bbd61622"},
+  {category:"wedding",title:"The First Dance",description:"A romantic first dance",photo:"photo-1509927083803-4bd519298ac4"},
+
+  // FAMOUS BUILDINGS (8)
+  {category:"buildings",title:"Eiffel Tower",description:"Paris landmark",photo:"photo-1511739001486-6bfe10ce785f"},
+  {category:"buildings",title:"Taj Mahal",description:"The iconic marble mausoleum",photo:"photo-1564507592333-c60657eea523"},
+  {category:"buildings",title:"Tower Bridge",description:"London's famous bridge",photo:"photo-1513635269975-59663e0ac1ad"},
+  {category:"buildings",title:"Burj Khalifa",description:"Dubai's iconic skyline",photo:"photo-1512453979798-5ea266f8880c"},
+  {category:"buildings",title:"Colosseum",description:"Historic Roman architecture",photo:"photo-1552832230-c0197dd311b5"},
+  {category:"buildings",title:"Sagrada Família",description:"Barcelona's celebrated basilica",photo:"photo-1583779457094-ab6f2f4b0a4d"},
+  {category:"buildings",title:"New York Skyline",description:"A city of iconic skyscrapers",photo:"photo-1480714378408-67cf0d13bc1b"},
+  {category:"buildings",title:"Historic Palace",description:"Grand architectural details",photo:"photo-1603565816030-6b389eeb23cb"},
+
+  // ICONIC PEOPLE / PORTRAITS (6)
+  {category:"people",title:"Timeless Portrait",description:"An expressive studio portrait",photo:"photo-1506794778202-cad84cf45f1d"},
+  {category:"people",title:"Creative Vision",description:"A striking editorial portrait",photo:"photo-1534528741775-53994a69daeb"},
+  {category:"people",title:"Classic Character",description:"A thoughtful portrait",photo:"photo-1500648767791-00dcc994a43e"},
+  {category:"people",title:"Artist at Work",description:"A creative portrait in natural light",photo:"photo-1507003211169-0a1dd7228f2d"},
+  {category:"people",title:"Elegant Presence",description:"A confident fashion portrait",photo:"photo-1524504388940-b1c1722653e1"},
+  {category:"people",title:"Portrait Study",description:"A cinematic character portrait",photo:"photo-1508214751196-bcfd4ca60f91"},
+
+  // HONEYMOON TRIPS (6)
+  {category:"honeymoon",title:"Maldives Escape",description:"Overwater villas in turquoise waters",photo:"photo-1514282401047-d79a71a590e8"},
+  {category:"honeymoon",title:"Santorini Romance",description:"Whitewashed island views",photo:"photo-1533105079780-92b9be482077"},
+  {category:"honeymoon",title:"Tropical Paradise",description:"A peaceful beach getaway",photo:"photo-1507525428034-b723cf961d3e"},
+  {category:"honeymoon",title:"Paris for Two",description:"A romantic city escape",photo:"photo-1499856871958-5b9627545d1a"},
+  {category:"honeymoon",title:"Island Hideaway",description:"A secluded tropical destination",photo:"photo-1500375592092-40eb2168fd21"},
+  {category:"honeymoon",title:"Mountain Retreat",description:"A cozy escape in the mountains",photo:"photo-1510798831971-661eb04b3739"},
+
+  // SPECIAL THINGS (6)
+  {category:"special",title:"Golden Hour",description:"Warm evening light",photo:"photo-1470252649378-9c29740c9fa8"},
+  {category:"special",title:"Ocean Wonder",description:"Waves meeting the shore",photo:"photo-1505142468610-359e7d316be0"},
+  {category:"special",title:"Luxury Watch",description:"A refined luxury detail",photo:"photo-1523170335258-f5ed11844a49"},
+  {category:"special",title:"Vintage Camera",description:"A classic photography camera",photo:"photo-1516035069371-29a1b244cc32"},
+  {category:"special",title:"Fresh Flowers",description:"A beautiful floral arrangement",photo:"photo-1490750967868-88aa4486c946"},
+  {category:"special",title:"Artful Coffee",description:"A carefully styled coffee moment",photo:"photo-1495474472287-4d71bcdd2085"}
+];
+
+const gallery = document.getElementById("portfolioGallery");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+const categoryNames = {
+  mountains: "Mountains",
+  animals: "Cute Animals",
+  wedding: "Wedding",
+  buildings: "Famous Buildings",
+  people: "Iconic People",
+  honeymoon: "Honeymoon Trips",
+  special: "Special Things"
+};
+
+// DISPLAY ALL 50 IMAGES
+
+gallery.innerHTML = portfolioImages.map((item, index) => `
+  <article class="gallery-item reveal active"
+           data-category="${item.category}"
+           tabindex="0"
+           role="button"
+           aria-label="Open ${item.title}">
+
+    <img
+      src="https://images.unsplash.com/${item.photo}?auto=format&fit=crop&w=900&q=85"
+      alt="${item.description}"
+      loading="${index < 12 ? "eager" : "lazy"}"
+      onerror="this.onerror=null;this.src='https://placehold.co/900x700/181818/c9a66b?text=Image+Preview';"
+    >
+
+    <div class="gallery-info">
+      <span>${categoryNames[item.category]}</span>
+      <h3>${item.title}</h3>
+      <p>${item.description}</p>
+    </div>
+
+  </article>
+`).join("");
+
+// CATEGORY FILTERS
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    filterButtons.forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+
+      item.classList.toggle(
+        "hide",
+        filter !== "all" && item.dataset.category !== filter
+      );
+
+    });
+
+  });
+
+});
+
+// IMAGE LIGHTBOX
+
+function openGalleryImage(card) {
+
+  const image = card.querySelector("img");
+
+  if (!image) return;
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+
+  lightbox.classList.add("show");
+
+}
+
+gallery.addEventListener("click", event => {
+
+  const card = event.target.closest(".gallery-item");
+
+  if (card) {
+    openGalleryImage(card);
+  }
+
+});
+
+// KEYBOARD IMAGE OPEN
+
+gallery.addEventListener("keydown", event => {
+
+  if (event.key === "Enter" || event.key === " ") {
+
+    const card = event.target.closest(".gallery-item");
+
+    if (card) {
+      event.preventDefault();
+      openGalleryImage(card);
+    }
+
+  }
+
+});
+
+// CLOSE LIGHTBOX
+
+document.getElementById("closeLightbox").addEventListener("click", () => {
+  lightbox.classList.remove("show");
+});
+
+lightbox.addEventListener("click", event => {
+
+  if (event.target === lightbox) {
+    lightbox.classList.remove("show");
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+    lightbox.classList.remove("show");
+  }
+
+});
+
+// PACKAGE SELECTION
+
+function selectPackage(packageName) {
+
+  document.getElementById("package").value = packageName;
+
+  document.getElementById("contact").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+// BOOKING FORM DEMO
+
+document.getElementById("bookingForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const type = document.getElementById("type").value;
+
+  alert(
+    "Thank you " + name +
+    "! Your " + type +
+    " photography booking request has been received in this demo."
+  );
+
+  event.target.reset();
+
+});
+
+// PREVENT PAST DATES
+
+document.getElementById("date").min =
+  new Date().toISOString().split("T")[0];
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+
+  });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+</body>
+</html>
